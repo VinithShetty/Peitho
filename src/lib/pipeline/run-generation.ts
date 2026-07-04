@@ -6,6 +6,7 @@ import type { Brief, Generation, Variant } from "@/lib/domain/types";
 import type { GenStatus } from "@/lib/domain/enums";
 import { BRAND_VOICE_LABEL } from "@/lib/domain/enums";
 import { round6 } from "@/lib/llm/cost";
+import { SCORE_CONCURRENCY } from "@/lib/config/constants";
 import { generateVariants } from "@/lib/generation/generate";
 import { PLATFORMS } from "@/lib/generation/platforms";
 import { VOICES } from "@/lib/generation/voices";
@@ -95,7 +96,7 @@ export async function runGenerationBatch(args: {
 
   let totalCost = 0;
   const scoringTasks: Promise<void>[] = [];
-  const lim = limiter(3);
+  const lim = limiter(SCORE_CONCURRENCY);
 
   const scoreOne = async (row: Variant) => {
     await lim.acquire();

@@ -104,7 +104,9 @@ export function errorFromResponse(
 /** full jitter: random(0, min(maxDelay, base·2^attempt)); respects Retry-After. */
 export function backoffDelayMs(attempt: number, retryAfterMs?: number): number {
   if (retryAfterMs && retryAfterMs > 0) {
-    return Math.min(retryAfterMs, RETRY.maxDelayMs);
+    // Honor the provider's rate-limit window (up to a higher cap than the normal
+    // backoff ceiling) so a 429 actually waits it out instead of failing early.
+    return Math.min(retryAfterMs, RETRY.maxRetryAfterMs);
   }
   const ceiling = Math.min(RETRY.maxDelayMs, RETRY.baseDelayMs * 2 ** attempt);
   return Math.floor(Math.random() * ceiling);

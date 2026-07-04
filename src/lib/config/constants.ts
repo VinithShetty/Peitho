@@ -48,10 +48,19 @@ export const TIMEOUTS = {
 
 /** Retry policy — applies to RETRYABLE transport errors only. */
 export const RETRY = {
-  maxRetries: 2, // up to 3 attempts total
+  maxRetries: 3, // up to 4 attempts total (extra headroom for flaky free-tier rate limits)
   baseDelayMs: 400,
   maxDelayMs: 8_000,
+  /** When a provider sends a rate-limit `Retry-After`, honor it up to this cap
+   *  (higher than maxDelayMs) so a 429 actually waits out the window and succeeds,
+   *  while staying within the serverless function budget. */
+  maxRetryAfterMs: 20_000,
 } as const;
+
+/** How many scoring calls run at once. 1 = sequential — the single most effective
+ *  guard against free-tier rate limits (Groq) and single-instance Ollama contention,
+ *  which otherwise reject a burst of concurrent scoring requests. */
+export const SCORE_CONCURRENCY = 1;
 
 /** Spend caps (USD), enforced BEFORE the provider call from a pre-call estimate. */
 export const SPEND_LIVE = {
