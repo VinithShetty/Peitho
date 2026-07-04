@@ -104,7 +104,33 @@ Every run surfaces its total cost, wall latency, model, and scored count. Histor
 
 Auth is Supabase (email magic link + Google OAuth). Every table is RLS-scoped by `user_id`; the app also asserts ownership in code so the mock (which has no RLS) behaves identically.
 
-**Deploy:** Vercel. Route handlers run on the Node runtime (streaming). Note the in-memory rate limiter is per-instance — swap in Upstash/Redis for a multi-instance deploy; the spend cap (backed by `usage_events`) is the authoritative cost guard.
+---
+
+## Deploy for free (Vercel + Supabase + Groq)
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/VinithShetty/Peitho&env=NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,OLLAMA_BASE_URL,OLLAMA_API_KEY,OLLAMA_MODEL&project-name=peitho&repository-name=peitho)
+
+Every layer has a genuinely-free tier. The `OllamaLLMClient` speaks the **OpenAI-compatible** protocol, so pointing it at **Groq's free API** needs only env vars — no code change.
+
+**1. Supabase (free)** — run `supabase/migrations/0001_init.sql` in the SQL Editor. Under **Auth → URL Configuration**, set the Site URL to your Vercel URL and add `https://<app>.vercel.app/auth/callback` to **Redirect URLs** (magic links break in prod otherwise).
+
+**2. Groq (free)** — create an API key at [console.groq.com](https://console.groq.com) (`gsk_…`).
+
+**3. Vercel (free Hobby)** — click **Deploy** above (or import the repo) and set these env vars:
+
+| Variable | Value |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | `https://<ref>.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | your anon key |
+| `OLLAMA_BASE_URL` | `https://api.groq.com/openai/v1` |
+| `OLLAMA_API_KEY` | `gsk_…` (your Groq key) |
+| `OLLAMA_MODEL` | `llama-3.1-8b-instant` |
+
+Leave `PEITHO_MOCK` **unset**. With both Supabase creds and a provider present, the app boots in live mode and routes the same client at Groq — full auth, persistence, and the generate → score → rank → ship → history loop.
+
+**Fastest, zero-account demo:** set only `PEITHO_MOCK=1`. It deploys instantly with no external services, but the in-memory store is per-serverless-instance, so History and permalinks won't persist (the live generate → score loop still works).
+
+Notes: `maxDuration` is 60s (within the Hobby cap); the in-memory rate limiter is per-instance (swap in Upstash/Redis for multi-instance) while the Supabase-backed spend cap is the authoritative cost guard.
 
 ---
 

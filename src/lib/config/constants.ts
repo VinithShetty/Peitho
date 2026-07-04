@@ -24,6 +24,12 @@ export const RATE_CARD: Record<string, ModelPrice> = {
   "gpt-4o-mini": { inputPer1k: 0.00015, outputPer1k: 0.0006, charsPerToken: 4 },
   "gpt-4o": { inputPer1k: 0.0025, outputPer1k: 0.01, charsPerToken: 4 },
   "claude-3-5-haiku": { inputPer1k: 0.0008, outputPer1k: 0.004, charsPerToken: 4 },
+
+  // Groq (OpenAI-compatible, free tier) — approximate list prices so the cost
+  // readout shows a realistic number even though the free tier doesn't charge.
+  "llama-3.1-8b-instant": { inputPer1k: 0.00005, outputPer1k: 0.00008, charsPerToken: 4 },
+  "llama-3.3-70b-versatile": { inputPer1k: 0.00059, outputPer1k: 0.00079, charsPerToken: 4 },
+  "gemma2-9b-it": { inputPer1k: 0.0002, outputPer1k: 0.0002, charsPerToken: 4 },
 };
 
 /** Unknown model → priced like a cheap cloud tier so it can never look "free". */

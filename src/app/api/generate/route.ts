@@ -21,7 +21,9 @@ import type { GenStatus } from "@/lib/domain/enums";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 120;
+// 60s keeps us within Vercel's free Hobby cap. Mock and fast cloud models
+// (e.g. Groq 8B) finish a 3–6 variant batch in a few seconds.
+export const maxDuration = 60;
 
 /** Generation statuses that are safe to replay (the batch is done being produced). */
 const TERMINAL: ReadonlySet<GenStatus> = new Set(["complete", "partial", "failed"]);
