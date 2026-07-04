@@ -1,0 +1,265 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+  Peitho design tokens — instrument-grade, true-dark default.
+  Raw values live on :root (dark) / .light. Tailwind v4 theme tokens
+  (@theme inline) reference them so utilities like `bg-surface`,
+  `text-ink-muted`, `text-score-good`, `rounded-md`, `shadow-2`,
+  `font-mono` all resolve to the runtime CSS variables.
+
+  Two color families that NEVER overlap in hue:
+    - accent (Signal Blue) = the ONE primary action + focus + rank marker
+    - score scale (green→amber→red) = quality ONLY, never chrome
+*/
+
+:root {
+  /* surfaces + ink (dark, default) */
+  --bg: #0b0d10;
+  --surface: #131720;
+  --surface-2: #1b2028;
+  --border: #262c38;
+  --ink: #e7ecf3;
+  --ink-muted: #9aa4b2;
+  --ink-faint: #5c6675;
+
+  /* accent ramp — Signal Blue */
+  --accent-subtle: #1a2540;
+  --accent-muted: #3a5cb0;
+  --accent: #5b8def;
+  --accent-hover: #74a0f5;
+  --accent-contrast: #0b0d10;
+
+  --ring: var(--accent);
+  --overlay: rgba(4, 6, 9, 0.66);
+  --shadow-color: 220 40% 2%;
+
+  /* semantic score scale — score meaning ONLY */
+  --score-good: #34d399; /* 80-100 strong */
+  --score-ok: #a3d45e; /* 60-79  solid  */
+  --score-warn: #f5c242; /* 40-59  mixed  */
+  --score-low: #f0883e; /* 20-39  weak   */
+  --score-bad: #ef6461; /* 0-19   poor   */
+  --score-none: #5c6675; /* unscored      */
+
+  /* elevation (dark-tuned: lightness step + ambient shadow + top highlight) */
+  --elev-1: 0 1px 2px hsl(var(--shadow-color) / 0.4);
+  --elev-2: 0 4px 16px -4px hsl(var(--shadow-color) / 0.5);
+  --elev-3: 0 12px 40px -8px hsl(var(--shadow-color) / 0.6);
+  --highlight-top: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+
+  /* radii */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 420ms;
+  --dur-stagger: 60ms;
+}
+
+.light {
+  --bg: #fafbfc;
+  --surface: #ffffff;
+  --surface-2: #f1f3f7;
+  --border: #e2e6ec;
+  --ink: #141a22;
+  --ink-muted: #5a6473;
+  --ink-faint: #98a2b1;
+
+  --accent-subtle: #e7eefc;
+  --accent-muted: #a9c0f2;
+  --accent: #3567d6;
+  --accent-hover: #2c59c2;
+  --accent-contrast: #ffffff;
+
+  --overlay: rgba(20, 26, 34, 0.4);
+  --shadow-color: 220 20% 55%;
+  --highlight-top: none;
+
+  /* score scale nudged deeper for AA on white */
+  --score-good: #12a971;
+  --score-ok: #6fa028;
+  --score-warn: #c8901a;
+  --score-low: #d3711f;
+  --score-bad: #d64541;
+  --score-none: #98a2b1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-stagger: 0ms;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-muted: var(--accent-muted);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+
+  --color-score-good: var(--score-good);
+  --color-score-ok: var(--score-ok);
+  --color-score-warn: var(--score-warn);
+  --color-score-low: var(--score-low);
+  --color-score-bad: var(--score-bad);
+  --color-score-none: var(--score-none);
+
+  --radius-xs: var(--r-xs);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+
+  --shadow-1: var(--elev-1);
+  --shadow-2: var(--elev-2);
+  --shadow-3: var(--elev-3);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: 44px;
+  --text-display--line-height: 48px;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 600;
+  --text-h1: 30px;
+  --text-h1--line-height: 36px;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h1--font-weight: 600;
+  --text-h2: 22px;
+  --text-h2--line-height: 28px;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h2--font-weight: 600;
+  --text-h3: 17px;
+  --text-h3--line-height: 24px;
+  --text-h3--letter-spacing: -0.005em;
+  --text-h3--font-weight: 600;
+  --text-body: 15px;
+  --text-body--line-height: 22px;
+  --text-sm: 13px;
+  --text-sm--line-height: 18px;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-label: 11px;
+  --text-label--line-height: 14px;
+  --text-label--letter-spacing: 0.06em;
+  --text-label--font-weight: 600;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+
+  /* Consistent, visible focus — always the accent ring, never removed. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .font-mono,
+  [class*="font-mono"] {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Streaming caret for tokens landing into a variant body */
+@keyframes peitho-caret {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+.peitho-caret::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 1px;
+  translate: 0 2px;
+  background: var(--accent);
+  animation: peitho-caret 1s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .peitho-caret::after {
+    animation: none;
+    opacity: 0.5;
+  }
+}
+
+/* Skeleton shimmer (disabled under reduced motion) */
+@keyframes peitho-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+.peitho-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.peitho-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--ink) 6%, transparent),
+    transparent
+  );
+  animation: peitho-shimmer 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .peitho-skeleton::after {
+    animation: none;
+    display: none;
+  }
+}
